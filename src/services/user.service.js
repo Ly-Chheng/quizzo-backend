@@ -47,7 +47,7 @@ const UserService = {
    */
   async getUserById(userId) {
     try {
-      const user = await User.findById(userId);
+      const user = await User.findByPk(userId);
       return user;
     } catch (error) {
       logger.error(`Error fetching user with ID ${userId}:`, error);

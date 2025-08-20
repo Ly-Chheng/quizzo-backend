@@ -3,12 +3,15 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const { swaggerConfig, databaseConfig } = require('../src/config/index');
 const { logger } = require('../src/utils/index');
-const { User, RefreshToken } = require('../src/db/models/index');
+const { errorHandler } = require('../src/api/middlewares/index');
 const routes = require('../src/api/routes/index');
-
+require('../src/db/models/index');
 const app = express();
+
 app.use(cors());
 app.use(bodyParser.json());
+app.use(errorHandler);
+
 app.use('/api', routes);
 
 const startServer = async () => {

@@ -7,10 +7,9 @@ exports.getUsers = async (req, res) => {
   try {
     const users = await UserService.getUsers();
     if (!users || users.length === 0) {
-      return res.status(httpStatus.NOT_FOUND).json({
-        success: false,
-        message: 'No users found.'
-      });
+      const error = new Error('User not found');
+      error.status = httpStatus.NOT_FOUND;
+      throw error;
     }
     return res.status(httpStatus.OK).json({ success: true, data: users });
   } catch (err) {
@@ -24,16 +23,15 @@ exports.getUsers = async (req, res) => {
 
 exports.getUserById = async (req, res) => {
     try {
-        const userId = req.params.id;
-        const user = await UserService.getUserById(userId);
-        if (!user) {
-            return res.status(httpStatus.NOT_FOUND).json({
-                success: false,
-                message: 'User not found.'
-            });
-        }
+      const userId = req.params.id;
+      const user = await UserService.getUserById(userId);
+      if (!user) {
+          const error = new Error('User not found');
+          error.status = httpStatus.NOT_FOUND;
+          throw error;
+      }
 
-        res.status(httpStatus.OK).json({ success: true, data: users });
+      res.status(httpStatus.OK).json({ success: true, data: user });
     } catch (error) {
         console.error(error);
         res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ success: false, message: 'Server Error' });
